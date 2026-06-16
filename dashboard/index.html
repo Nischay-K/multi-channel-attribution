@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Channel Marketing Analytics & Attribution Framework</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (No Tailwind as per instruction, using pure CSS variables & grid in styles.css) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-chart-line brand-icon"></i>
+                <div class="brand-text">
+                    <h1>AttributeX</h1>
+                    <span>Marketing Attribution</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#overview" class="nav-item active" data-tab="overview">
+                    <i class="fa-solid fa-house"></i> Overview Dashboard
+                </a>
+                <a href="#attribution" class="nav-item" data-tab="attribution">
+                    <i class="fa-solid fa-circle-nodes"></i> Attribution Models
+                </a>
+                <a href="#journeys" class="nav-item" data-tab="journeys">
+                    <i class="fa-solid fa-route"></i> Customer Journeys
+                </a>
+                <a href="#optimizer" class="nav-item" data-tab="optimizer">
+                    <i class="fa-solid fa-sliders"></i> Budget Optimizer
+                </a>
+                <a href="#campaigns" class="nav-item" data-tab="campaigns">
+                    <i class="fa-solid fa-table-list"></i> Campaigns Matrix
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot online"></span>
+                    <span>SQLite Connected</span>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-solid fa-circle-user avatar"></i>
+                    <div class="user-info">
+                        <strong>Marketing Lead</strong>
+                        <span>Director of Growth</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h2>Growth Analytics Dashboard</h2>
+                    <p>Evaluating multi-channel efficiency & ROI across acquisition channels</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-badge">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span>Past 90 Days (Mar 18 - Jun 16)</span>
+                    </div>
+                    <a href="presentation.html" class="btn btn-secondary" style="text-decoration: none;">
+                        <i class="fa-solid fa-person-chalkboard"></i> View Slide Deck
+                    </a>
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <i class="fa-solid fa-download"></i> Export PDF
+                    </button>
+                </div>
+            </header>
+
+            <!-- Global Tab: Overview -->
+            <div id="overview-tab" class="tab-pane active">
+                <!-- KPI Dashboard Cards -->
+                <section class="kpi-grid">
+                    <div class="kpi-card spend-card">
+                        <div class="kpi-header">
+                            <span>TOTAL AD SPEND</span>
+                            <i class="fa-solid fa-receipt icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-spend">$0.00</div>
+                        <div class="kpi-subtext">Paid Search, Social & Email</div>
+                    </div>
+                    <div class="kpi-card revenue-card">
+                        <div class="kpi-header">
+                            <span>TOTAL REVENUE</span>
+                            <i class="fa-solid fa-coins icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-revenue">$0.00</div>
+                        <div class="kpi-subtext">Conversions Revenue</div>
+                    </div>
+                    <div class="kpi-card roas-card">
+                        <div class="kpi-header">
+                            <span>BLENDED ROAS</span>
+                            <i class="fa-solid fa-chart-simple icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-roas">0.0x</div>
+                        <div class="kpi-subtext">Revenue / Ad Spend</div>
+                    </div>
+                    <div class="kpi-card conversions-card">
+                        <div class="kpi-header">
+                            <span>TOTAL CONVERSIONS</span>
+                            <i class="fa-solid fa-user-check icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-conversions">0</div>
+                        <div class="kpi-subtext" id="kpi-conv-rate">0.0% CVR</div>
+                    </div>
+                    <div class="kpi-card cac-card">
+                        <div class="kpi-header">
+                            <span>BLENDED CAC</span>
+                            <i class="fa-solid fa-user-tag icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-cac">$0.00</div>
+                        <div class="kpi-subtext">Ad Spend / Conversions</div>
+                    </div>
+                    <div class="kpi-card ltv-card">
+                        <div class="kpi-header">
+                            <span>LTV-TO-CAC RATIO</span>
+                            <i class="fa-solid fa-heart icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-ltv-ratio">0.0x</div>
+                        <div class="kpi-subtext" id="kpi-avg-ltv">Avg LTV: $0.00</div>
+                    </div>
+                </section>
+
+                <!-- Core Overview Charts -->
+                <section class="chart-section grid-2">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>Channel Performance Overview</h3>
+                            <span class="badge">Volume & Cost</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="channelSummaryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>Revenue Share by Customer Segment</h3>
+                            <span class="badge">LTV Distribution</span>
+                        </div>
+                        <div class="chart-container-donut">
+                            <canvas id="segmentChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Secondary Overview Row -->
+                <section class="chart-section grid-3">
+                    <div class="card chart-card flex-2">
+                        <div class="card-header">
+                            <h3>Cohort Value & Customer Growth</h3>
+                            <span class="badge">Cohort LTV</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="cohortChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card info-card flex-1">
+                        <div class="card-header">
+                            <h3>Executive Summary</h3>
+                            <i class="fa-solid fa-briefcase text-indigo"></i>
+                        </div>
+                        <div class="exec-summary-content">
+                            <p><strong>Channel-level efficiency</strong> analysis reveals significant variation in ROAS and CAC depending on attribution logic. Traditional Last-Touch models skew credit heavily toward <strong>Paid Search</strong> and <strong>Email Marketing</strong>.</p>
+                            <p>However, the data-driven <strong>Markov Chain</strong> model illustrates that <strong>Paid Social</strong> serves as a critical first-touch discovery vector, assisting <strong>29.1%</strong> of total conversions. Without Paid Social, conversions would drop by nearly <strong>30%</strong>.</p>
+                            <p><strong>Strategic Action:</strong> Reallocate budget from underperforming competitor paid search campaigns to paid social prospecting and email cart abandonment sequences.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Global Tab: Attribution Model Comparison -->
+            <div id="attribution-tab" class="tab-pane">
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="attribution-metric-select">Select Metric:</label>
+                        <select id="attribution-metric-select" class="form-control">
+                            <option value="conversions">Attributed Conversions</option>
+                            <option value="revenue">Attributed Revenue</option>
+                        </select>
+                    </div>
+                    <div class="filter-info">
+                        <i class="fa-solid fa-circle-info text-indigo"></i>
+                        <span>Compare heuristic models against the data-driven Markov Chain model side-by-side.</span>
+                    </div>
+                </div>
+
+                <section class="chart-section grid-1">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3 id="attribution-chart-title">Attribution Model Comparison: Conversions</h3>
+                            <div class="legend-pills" id="attribution-chart-legend"></div>
+                        </div>
+                        <div class="chart-container-large">
+                            <canvas id="attributionComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table-section mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Channel Attribution Performance Matrix</h3>
+                            <span class="badge">Model-by-Model Metrics</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="attribution-matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th>Channel</th>
+                                        <th>Model</th>
+                                        <th>Conversions</th>
+                                        <th>Revenue</th>
+                                        <th>Spend</th>
+                                        <th>ROAS</th>
+                                        <th>CAC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Global Tab: Customer Journeys -->
+            <div id="journeys-tab" class="tab-pane">
+                <section class="grid-3">
+                    <div class="card flex-1">
+                        <div class="card-header">
+                            <h3>Journey Path Lengths</h3>
+                            <span class="badge">Touchpoint Count</span>
+                        </div>
+                        <div class="chart-container-donut">
+                            <canvas id="journeyLengthsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card flex-2">
+                        <div class="card-header">
+                            <h3>High-Impact Conversion Paths</h3>
+                            <span class="badge">Top Flow Sequences</span>
+                        </div>
+                        <div class="journey-paths-container" id="top-paths-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <section class="info-grid mt-4">
+                    <div class="card text-card">
+                        <h3>Attribution Methodology & Assumptions</h3>
+                        <div class="doc-grid">
+                            <div class="doc-item">
+                                <h4>First Touch</h4>
+                                <p>Assigns 100% credit to the first marketing touchpoint. Assumption: Initial discovery drives the final purchase action.</p>
+                            </div>
+                            <div class="doc-item">
+                                <h4>Last Touch</h4>
+                                <p>Assigns 100% credit to the last marketing touchpoint. Assumption: The touchpoint right before purchase is the sole conversion driver.</p>
+                            </div>
+                            <div class="doc-item">
+                                <h4>Linear</h4>
+                                <p>Distributes credit equally across all touchpoints. Assumption: Every touchpoint in the journey has equal weight.</p>
+                            </div>
+                            <div class="doc-item">
+                                <h4>Time Decay</h4>
+                                <p>Credit decays exponentially closer to the conversion (7-day half-life). Assumption: Touchpoints closer in time to purchase are more influential.</p>
+                            </div>
+                            <div class="doc-item">
+                                <h4>Position-Based (U-Shaped)</h4>
+                                <p>40% credit to first, 40% to last, 20% distributed in middle. Assumption: Discovery and closing are the most crucial actions.</p>
+                            </div>
+                            <div class="doc-item">
+                                <h4>Markov Chain</h4>
+                                <p>Data-driven model calculating "Removal Effect" transition probabilities. Assumption: Interaction and sequence dynamics matter most.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Global Tab: Budget Optimizer -->
+            <div id="optimizer-tab" class="tab-pane">
+                <section class="grid-3">
+                    <div class="card flex-1 optimizer-settings">
+                        <div class="card-header">
+                            <h3>Optimizer Control Panel</h3>
+                            <i class="fa-solid fa-gears text-indigo"></i>
+                        </div>
+                        <div class="optimizer-form mt-4">
+                            <div class="form-group">
+                                <label for="optimizer-budget-range">Total Budget to Allocate:</label>
+                                <div class="budget-slider-container">
+                                    <input type="range" id="optimizer-budget-range" min="10000" max="250000" step="5000" value="100000" class="slider">
+                                    <div class="budget-value" id="optimizer-budget-val">$100,000</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="optimizer-model-select">Optimization Model Base:</label>
+                                <select id="optimizer-model-select" class="form-control">
+                                    <option value="Markov Chain" selected>Markov Chain (Recommended)</option>
+                                    <option value="Last Touch">Last Touch (Traditional)</option>
+                                    <option value="First Touch">First Touch (Top-Funnel)</option>
+                                    <option value="Linear">Linear (Equal Share)</option>
+                                    <option value="U-Shaped">U-Shaped (Position-Based)</option>
+                                    <option value="Time Decay">Time Decay (Time Weighted)</option>
+                                </select>
+                            </div>
+                            <div class="info-alert">
+                                <i class="fa-solid fa-circle-question icon"></i>
+                                <p>Allocates marketing budget based on channel ROAS efficiency under the selected model. Channels with higher ROAS are scaled, while inefficient channels are defunded.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card flex-2">
+                        <div class="card-header">
+                            <h3>Projected Revenue Impact</h3>
+                            <span class="badge positive" id="optimizer-revenue-lift">+0.0% projected lift</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="optimizerChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table-section mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Budget Reallocation Recommendation</h3>
+                            <span class="badge">Paid Channels Only</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="optimizer-table">
+                                <thead>
+                                    <tr>
+                                        <th>Paid Channel</th>
+                                        <th>Current Spend</th>
+                                        <th>Current Spend %</th>
+                                        <th>Optimized Spend</th>
+                                        <th>Optimized Spend %</th>
+                                        <th>Spend Shift</th>
+                                        <th>ROAS</th>
+                                        <th>Projected Attributed Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-totals">
+                                        <td>TOTAL</td>
+                                        <td id="opt-total-cur-spend">$0.00</td>
+                                        <td>100.0%</td>
+                                        <td id="opt-total-opt-spend">$0.00</td>
+                                        <td>100.0%</td>
+                                        <td id="opt-total-shift">$0.00</td>
+                                        <td id="opt-blended-roas">0.0x</td>
+                                        <td id="opt-total-projected-rev">$0.00</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Global Tab: Campaigns Matrix -->
+            <div id="campaigns-tab" class="tab-pane">
+                <section class="table-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Detailed Campaign Performance Matrix</h3>
+                            <span class="badge">SQLite Data Output</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="campaigns-matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th>Campaign Name</th>
+                                        <th>Channel</th>
+                                        <th>Ad Spend</th>
+                                        <th>Clicks</th>
+                                        <th>CTR</th>
+                                        <th>CPC</th>
+                                        <th>Last-Touch Conversions</th>
+                                        <th>Last-Touch Revenue</th>
+                                        <th>Last-Touch ROAS</th>
+                                        <th>Last-Touch CAC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load Data.js -->
+    <script src="data.js"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Main Application JS -->
+    <script src="app.js"></script>
+</body>
+</html>
